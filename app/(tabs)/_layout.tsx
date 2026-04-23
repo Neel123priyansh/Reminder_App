@@ -1,35 +1,42 @@
+// app/(tabs)/_layout.tsx
 import { Tabs } from 'expo-router';
-import React from 'react';
+import { Ionicons } from '@expo/vector-icons';
 
-import { HapticTab } from '@/components/haptic-tab';
-import { IconSymbol } from '@/components/ui/icon-symbol';
-import { Colors } from '@/constants/theme';
-import { useColorScheme } from '@/hooks/use-color-scheme';
-
-export default function TabLayout() {
-  const colorScheme = useColorScheme();
-
-  return (
-    <Tabs
-      screenOptions={{
-        tabBarActiveTintColor: Colors[colorScheme ?? 'light'].tint,
-        headerShown: false,
-        tabBarButton: HapticTab,
-      }}>
-      <Tabs.Screen
-        name="index"
-        options={{
-          title: 'Home',
-          tabBarIcon: ({ color }) => <IconSymbol size={28} name="house.fill" color={color} />,
-        }}
-      />
-      <Tabs.Screen
-        name="explore"
-        options={{
-          title: 'Explore',
-          tabBarIcon: ({ color }) => <IconSymbol size={28} name="paperplane.fill" color={color} />,
-        }}
-      />
-    </Tabs>
-  );
+export default function TabsLayout() {
+    return (
+        <Tabs
+            screenOptions={{
+                headerShown: false,
+                tabBarStyle: {
+                    backgroundColor: '#1A1A35',
+                    borderTopColor: '#2A2A50',
+                    borderTopWidth: 1,
+                    paddingBottom: 8,
+                    height: 60,
+                },
+                tabBarActiveTintColor: '#9D97FF',
+                tabBarInactiveTintColor: '#5A5A80',
+                tabBarLabelStyle: { fontSize: 11, fontWeight: '700', letterSpacing: 0.5 },
+            }}
+        >
+            <Tabs.Screen
+                name="home"
+                options={{
+                    title: 'Tasks',
+                    tabBarIcon: ({ color, size }) => (
+                        <Ionicons name="checkmark-circle-outline" size={size} color={color} />
+                    ),
+                }}
+            />
+            <Tabs.Screen
+                name="completed"
+                options={{
+                    title: 'Done',
+                    tabBarIcon: ({ color, size }) => (
+                        <Ionicons name="trophy-outline" size={size} color={color} />
+                    ),
+                }}
+            />
+        </Tabs>
+    );
 }
